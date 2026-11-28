@@ -1,0 +1,36 @@
+{
+ "runs": [
+  {
+   "model": "Qwen2.5-0.5B",
+   "train_minutes": 2.8,
+   "first_val_loss": 0.1193,
+   "final_val_loss": 0.028,
+   "before": {
+    "weak_domain_accuracy": 0.0,
+    "format_ok": 0.0
+   },
+   "after": {
+    "weak_domain_accuracy": 0.517,
+    "format_ok": 1.0
+   }
+  },
+  {
+   "model": "Qwen2.5-1.5B",
+   "train_minutes": 8.1,
+   "first_val_loss": 0.1005,
+   "final_val_loss": 0.0083,
+   "before": {
+    "weak_domain_accuracy": 0.15,
+    "format_ok": 0.8
+   },
+   "after": {
+    "weak_domain_accuracy": 0.933,
+    "format_ok": 1.0
+   },
+   "example_question": "المستوى 1، معدلي التراكمي 2.72، متوسط درجاتي حسب المجال: الرياضيات 79.3، البرمجة 80.0، عدد المواد اللي رسبت فيها: 0، تغيّر معدلي من أول ترم لآخر ترم: +0.00. وين أضعف مجال عندي وكم ساعة أذاكره بالأسبوع؟",
+   "example_before": "الرياضيات هو مجالك الأقل إتقانًا. للإجابة على السؤال الثاني، لا يوجد سعر للوقت المذاكرة في هذا النظام التعليمي.",
+   "example_after": "وضعك العام: جيد (المعدل 2.72)، ومعدلك ثابت تقريباً.\nأضعف مجال: الرياضيات (متوسط 79.3). خصص له 4 ساعات مذاكرة بالأسبوع.\nأقوى مجال: البرمجة (متوسط 80.0).\nراجع كل موضوع بعد يوم، ثم بعد 6 أيام، ثم بعد أسبوعين."
+  }
+ ],
+ "note": "Measured on 60 test students not seen in training (Google Colab, Tesla T4)."
+}

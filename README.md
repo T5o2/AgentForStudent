@@ -24,6 +24,10 @@ python agent_for_student.py students_by_term_150.xlsx out
 ## تدريب النموذج اللغوي
 افتح [دفتر التدريب في Colab](https://colab.research.google.com/github/T5o2/AgentForStudent/blob/main/llm/LLM_FineTuning.ipynb)، واضغط **Runtime ← Run all** (يحتاج GPU، والملف يطلبه تلقائياً).
 
+**النتيجة (على 60 طالب ما دخلوا التدريب):** نموذج Qwen2.5-1.5B بعد التدريب حدد أضعف مجال صح بنسبة **93%** بعد ما كانت 15% قبل التدريب، والتزم بشكل الرد 100%.
+
+![منحنى التدريب](llm/loss_curve.png)
+
 ## الفريق
 - تركي محمد تركي الدوسري
 - عيد وليد عيد الجهني
