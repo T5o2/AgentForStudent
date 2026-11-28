@@ -19,7 +19,8 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from sklearn.model_selection import GroupShuffleSplit
 from sklearn.linear_model import LogisticRegression
-from sklearn.ensemble import RandomForestClassifier
+from sklearn.ensemble import RandomForestClassifier, GradientBoostingClassifier
+from sklearn.utils.class_weight import compute_sample_weight
 from sklearn.preprocessing import StandardScaler
 from sklearn.pipeline import make_pipeline
 from sklearn.metrics import (accuracy_score, precision_score, recall_score,
@@ -182,10 +183,16 @@ X, y, groups = feat[FEATS], feat.at_risk, feat.student_id
 tr, te = next(GroupShuffleSplit(n_splits=1, test_size=0.2, random_state=42).split(X, y, groups))
 models = {"Logistic Regression": make_pipeline(StandardScaler(), LogisticRegression(max_iter=1000, class_weight="balanced")),
           "Random Forest": RandomForestClassifier(n_estimators=300, min_samples_leaf=5,
-                                                  class_weight="balanced", random_state=42, n_jobs=-1)}
+                                                  class_weight="balanced", random_state=42, n_jobs=-1),
+          # NEW: Gradient Boosting - small trees built one after another, each one fixes the errors of the previous ones
+          "Gradient Boosting": GradientBoostingClassifier(n_estimators=200, learning_rate=0.05, max_depth=3,
+                                                          subsample=0.8, random_state=42)}
 metrics = {}
 for n, m in models.items():
-    m.fit(X.iloc[tr], y.iloc[tr])
+    if n == "Gradient Boosting":   # no class_weight option, so balance the classes with sample weights
+        m.fit(X.iloc[tr], y.iloc[tr], sample_weight=compute_sample_weight("balanced", y.iloc[tr]))
+    else:
+        m.fit(X.iloc[tr], y.iloc[tr])
     p = m.predict_proba(X.iloc[te])[:, 1]; yh = (p >= .5).astype(int)
     metrics[n] = dict(Accuracy=accuracy_score(y.iloc[te], yh), Precision=precision_score(y.iloc[te], yh),
                       Recall=recall_score(y.iloc[te], yh), F1=f1_score(y.iloc[te], yh),
